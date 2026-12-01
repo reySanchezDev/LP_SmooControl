@@ -14,9 +14,34 @@
       68%,100%{opacity:1}
     }
     @media(prefers-reduced-motion:reduce){.route,.destination{animation:none}}
+    .route-car{animation:show-car 5s linear infinite}
+    .headlight{animation:headlights 5s linear infinite}
+    .turn-light{animation:turn-signal 5s step-end infinite}
+    .brake-light{animation:brake 5s ease-out infinite}
+    @keyframes show-car{0%{opacity:0}8%,90%{opacity:1}99%,100%{opacity:0}}
+    @keyframes headlights{0%,9%{opacity:0}18%,55%{opacity:.91}64%,100%{opacity:0}}
+    @keyframes turn-signal{0%,40%,46%,100%{opacity:0}42%,44%{opacity:1}}
+    @keyframes brake{0%,54%{opacity:0}58%,65%{opacity:1}78%,100%{opacity:0}}
+    @media(prefers-reduced-motion:reduce){.route-car{display:none}}
   </style>
 
       <defs>
+        <linearGradient id="coupe-paint" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#668d76"/>
+          <stop offset="47%" stop-color="#315d4b"/>
+          <stop offset="100%" stop-color="#142d24"/>
+        </linearGradient>
+        <filter id="headlamp-soften" x="-30%" y="-50%" width="160%" height="200%">
+          <feGaussianBlur stdDeviation="2"/>
+        </filter>
+        <radialGradient id="turn-headlamp" cx="92%" cy="50%" r="88%">
+          <stop stop-color="#fff2bc" stop-opacity=".7"/>
+          <stop offset="1" stop-color="#fff2bc" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="down-light" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop stop-color="#fff1bf" stop-opacity=".75"/>
+          <stop offset="1" stop-color="#fff1bf" stop-opacity="0"/>
+        </linearGradient>
         <path id="streets" d="
           M490 119 669 214 840 310
           M671 160 657 420 644 833 634 900
@@ -47,7 +72,7 @@
         <text x="1070" y="299" font-size="19" font-weight="650">Parroquia Santa Ana</text>
       </g>
       <path class="route route-halo" pathLength="100" d="M1418 265 1177 264 1000 264 839 263 843 310 854 428 857 461" fill="none" stroke="#fff2d6" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-      <path class="route" pathLength="100" d="M1418 265 1177 264 1000 264 839 263 843 310 854 428 857 461" fill="none" stroke="#28543e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="map-route" class="route" pathLength="100" d="M1418 265 1177 264 1000 264 839 263 843 310 854 428 857 461" fill="none" stroke="#28543e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
       <g class="stop start"><circle cx="1418" cy="265" r="11" fill="#28543e" stroke="#fff7e5" stroke-width="4"/></g>
       <g class="stop destination">
         <circle cx="829" cy="461" r="26" fill="#a4473333"/>
@@ -55,5 +80,47 @@
         <circle cx="829" cy="433" r="6" fill="#fff7e5"/>
         <rect x="635" y="380" width="180" height="50" rx="8" fill="#254b38"/>
         <text x="725" y="412" text-anchor="middle" fill="#fff5de" font-size="21" font-family="Georgia">La Sazón de Sheyla</text>
+      </g>
+      <g class="route-car" aria-hidden="true">
+        <animateMotion dur="5s" repeatCount="indefinite" rotate="0"
+          calcMode="spline" keyTimes="0;0.18;0.58;1" keyPoints="0;0;1;1"
+          keySplines="0 0 1 1;0.42 0 0.58 1;0 0 1 1">
+          <mpath href="#map-route"/>
+        </animateMotion>
+        <g class="car-side">
+        <g class="car-beam">
+          <path class="headlight" d="M-28 1Q-49-7-59-4Q-68 4-59 12Q-48 15-28 7Z" fill="url(#turn-headlamp)" filter="url(#headlamp-soften)"/>
+        </g>
+        <g class="car-body">
+          <ellipse cx="0" cy="13" rx="35" ry="8" fill="#16271f" opacity=".32"/>
+          <path d="M-32 0Q-31-5-20-7L-10-17Q-5-21 5-21L16-19Q21-18 26-9L31-6Q35-2 34 6L32 11-26 13Q-33 11-33 7Z" fill="url(#coupe-paint)" stroke="#f9ebce" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M-16-7-7-16Q-3-18 3-18H9L5-8Z" fill="#20342e"/>
+          <path d="M9-8l4-9 5 1 6 8Z" fill="#28483c"/>
+          <path d="M-33 5Q-25 9-16 8L33 1v6l-3 4-54 3Q-32 13-33 8Z" fill="#19392d"/>
+          <path d="M-16-3 27-7" stroke="#9bb29b" stroke-width="1.4" stroke-linecap="round"/>
+          <g fill="#17221d" stroke="#26342e" stroke-width="1.3">
+            <circle cx="-18" cy="11" r="6.5"/><circle cx="22" cy="9" r="6.5"/>
+          </g>
+          <g fill="#b8b5a7"><circle cx="-18" cy="11" r="2.6"/><circle cx="22" cy="9" r="2.6"/></g>
+          <path d="M-30 1l7 2" stroke="#fff3d2" stroke-width="2.8" stroke-linecap="round"/>
+          <circle class="turn-light" cx="-25" cy="3" r="2.6" fill="#ffd477"/>
+          <path d="M30-2l2 1" stroke="#d88775" stroke-width="2.3" stroke-linecap="round"/>
+          <path class="brake-light" d="M30-2l2 1" stroke="#ff947c" stroke-width="3.6" stroke-linecap="round"/>
+        </g>
+        <animate attributeName="visibility" calcMode="discrete" dur="5s" repeatCount="indefinite" keyTimes="0;0.43997" values="visible;hidden"/>
+        </g>
+        <g class="car-down" visibility="hidden">
+          <animate attributeName="visibility" calcMode="discrete" dur="5s" repeatCount="indefinite" keyTimes="0;0.43997" values="hidden;visible"/>
+          <ellipse cx="0" cy="10" rx="26" ry="14" fill="#14281f" opacity=".35"/>
+          <path class="headlight" d="M-17 14Q-26 22-17 39H17Q26 22 17 14Z" fill="url(#down-light)" filter="url(#headlamp-soften)"/>
+          <path d="M-19 6v12m38-12v12" stroke="#17221d" stroke-width="8" stroke-linecap="round"/>
+          <path d="M-11-25Q0-29 11-25L16-14 19-3Q25 2 24 13L22 18Q0 22-22 18L-24 13Q-25 2-19-3L-16-14Z" fill="url(#coupe-paint)" stroke="#f9ebce" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M-12-19Q0-24 12-19L16-8Q0-11-16-8Z" fill="#203c32"/>
+          <path d="M-11-17Q-4-20 4-19" fill="none" stroke="#9bb29b" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M-16-6Q0-10 16-6L20 7Q0 4-20 7Z" fill="#527965"/>
+          <path d="M-22 13Q0 16 22 13L21 17Q0 21-21 17Z" fill="#19392d"/>
+          <path d="M-18 10l7 1m22 0 7-1" stroke="#fff3d2" stroke-width="3" stroke-linecap="round"/>
+          <path d="M-6 13H6" stroke="#172c23" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
       </g>
     </svg>
