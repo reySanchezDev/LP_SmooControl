@@ -103,6 +103,9 @@ if ('IntersectionObserver' in window) {
       const fromBelow = entry.boundingClientRect.top > innerHeight / 2;
       const delay = Number(element.dataset.revealDelay || 0);
       if (element.matches('footer .site-credit')) element.classList.add('footer-revealed');
+      if (element.matches('.social-section')) {
+        element.querySelector('#social-preview')?.contentWindow?.postMessage({ type: 'social-section-enter' }, '*');
+      }
       sectionMotion.get(element)?.cancel();
       sectionMotion.set(element, element.animate([
         { opacity: .45, transform: 'translateY(' + (fromBelow ? 22 : -22) + 'px)' },
@@ -118,7 +121,19 @@ if ('IntersectionObserver' in window) {
       observer.observe(element);
     });
   };
-  observeRevealElements(document.querySelectorAll('.intro .art,.arrival h2,.maplink,.hours,.story>div,.kitchen>*,.albumtop,.photos button,.location .wrap,footer .wrap,footer .site-credit'));
+  observeRevealElements(document.querySelectorAll('.intro .art,.arrival h2,.maplink,.hours,.story>div,.kitchen>*,.albumtop,.photos button,.location .wrap,.social-section,footer .wrap,footer .site-credit'));
+}
+
+const socialSection = document.querySelector('.social-section');
+const socialPreview = document.getElementById('social-preview');
+if (socialSection && socialPreview) {
+  const notifySocialSection = () => {
+    const rect = socialSection.getBoundingClientRect();
+    if (rect.top < innerHeight && rect.bottom > 0) {
+      socialPreview.contentWindow?.postMessage({ type: 'social-section-enter' }, '*');
+    }
+  };
+  socialPreview.addEventListener('load', notifySocialSection);
 }
 
 const heroArt = document.querySelector('.intro .art');

@@ -2,6 +2,7 @@
       <title id="map-title">La Sazón de Sheyla frente al Parque Central de Nindirí</title>
       <desc id="map-desc">Calles y cruces del centro de Nindirí, redibujados a partir de la captura de Google Maps. La animación entra por la Calle Central Este y baja por el costado oeste del Parque Central.</desc>
   <style>
+    svg{shape-rendering:geometricPrecision;text-rendering:geometricPrecision}
     .route{stroke-dasharray:100;animation:draw-route 5s ease-in-out infinite}
     .destination{animation:show-stop 5s ease-in-out infinite}
     @keyframes draw-route{
@@ -18,10 +19,14 @@
     .headlight{animation:headlights 5s linear infinite}
     .turn-light{animation:turn-signal 5s step-end infinite}
     .brake-light{animation:brake 5s ease-out infinite}
+    .car-side{animation:car-side 5s step-end infinite}
+    .car-down{animation:car-down 5s step-end infinite}
     @keyframes show-car{0%{opacity:0}8%,90%{opacity:1}99%,100%{opacity:0}}
     @keyframes headlights{0%,9%{opacity:0}18%,55%{opacity:.91}64%,100%{opacity:0}}
     @keyframes turn-signal{0%,40%,46%,100%{opacity:0}42%,44%{opacity:1}}
     @keyframes brake{0%,54%{opacity:0}58%,65%{opacity:1}78%,100%{opacity:0}}
+    @keyframes car-side{0%,43.997%{visibility:visible}43.998%,100%{visibility:hidden}}
+    @keyframes car-down{0%,43.997%{visibility:hidden}43.998%,100%{visibility:visible}}
     @media(prefers-reduced-motion:reduce){.route-car{display:none}}
   </style>
 
@@ -89,7 +94,7 @@
         </animateMotion>
         <g class="car-side">
         <g class="car-beam">
-          <path class="headlight" d="M-28 1Q-49-7-59-4Q-68 4-59 12Q-48 15-28 7Z" fill="url(#turn-headlamp)" filter="url(#headlamp-soften)"/>
+          <path class="headlight" d="M-28 1Q-49-7-59-4Q-68 4-59 12Q-48 15-28 7Z" fill="url(#turn-headlamp)"/>
         </g>
         <g class="car-body">
           <ellipse cx="0" cy="13" rx="35" ry="8" fill="#16271f" opacity=".32"/>
@@ -107,12 +112,10 @@
           <path d="M30-2l2 1" stroke="#d88775" stroke-width="2.3" stroke-linecap="round"/>
           <path class="brake-light" d="M30-2l2 1" stroke="#ff947c" stroke-width="3.6" stroke-linecap="round"/>
         </g>
-        <animate attributeName="visibility" calcMode="discrete" dur="5s" repeatCount="indefinite" keyTimes="0;0.43997" values="visible;hidden"/>
         </g>
-        <g class="car-down" visibility="hidden">
-          <animate attributeName="visibility" calcMode="discrete" dur="5s" repeatCount="indefinite" keyTimes="0;0.43997" values="hidden;visible"/>
+        <g class="car-down">
           <ellipse cx="0" cy="10" rx="26" ry="14" fill="#14281f" opacity=".35"/>
-          <path class="headlight" d="M-17 14Q-26 22-17 39H17Q26 22 17 14Z" fill="url(#down-light)" filter="url(#headlamp-soften)"/>
+          <path class="headlight" d="M-17 14Q-26 22-17 39H17Q26 22 17 14Z" fill="url(#down-light)"/>
           <path d="M-19 6v12m38-12v12" stroke="#17221d" stroke-width="8" stroke-linecap="round"/>
           <path d="M-11-25Q0-29 11-25L16-14 19-3Q25 2 24 13L22 18Q0 22-22 18L-24 13Q-25 2-19-3L-16-14Z" fill="url(#coupe-paint)" stroke="#f9ebce" stroke-width="2" stroke-linejoin="round"/>
           <path d="M-12-19Q0-24 12-19L16-8Q0-11-16-8Z" fill="#203c32"/>
